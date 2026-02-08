@@ -9,6 +9,10 @@ A template repository for bootstrapping new projects with [Claude Code](https://
 - **`.claude/`** — Claude Code project settings directory
 - **`.serena/project.yml`** — [Serena](https://github.com/oraios/serena) MCP server configuration for semantic code tools
 - **`.gitignore`** — Sensible defaults for Python, Node, and Claude Code local settings
+- **`.cursor/rules/`** — Cursor Project Rules (persistent agent instructions)
+- **`.env.example`** — Environment variable placeholders (copy to `.env`)
+- **`.vscode/tasks.json`** — Optional “run on folder open” bootstrap task
+- **`scripts/bootstrap.sh`** — Creates `.env` from `.env.example` if missing
 
 ## Usage
 
@@ -27,6 +31,17 @@ cd my-new-project
 rm -rf .git
 git init
 ```
+
+## Cursor auto-bootstrap (optional)
+
+This template includes a safe, idempotent bootstrap that **only creates** `.env` if it does not exist:
+
+- Script: `scripts/bootstrap.sh`
+- Task: `.vscode/tasks.json` runs it on `folderOpen`
+
+VS Code / Cursor will prompt you once per folder to allow automatic tasks. To manage this later:
+
+- Command Palette → **“Tasks: Manage Automatic Tasks in Folder”** → Allow / Deny
 
 ## Global Configuration
 

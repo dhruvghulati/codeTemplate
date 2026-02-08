@@ -1,0 +1,17 @@
+---
+description: Environment variable handling and .env workflow.
+alwaysApply: true
+---
+
+## Environment variables
+
+- Use `.env.example` for documented defaults/placeholders (committed).
+- Use `.env` for local secrets (never committed).
+- When adding a new env var:
+  - Add it to `.env.example` with a placeholder value and comment.
+  - If it’s required at runtime, document it in `README.md`.
+
+## Safety rules
+
+- Never print secret values in logs.
+- Never ask to commit `.env` or any credential files.

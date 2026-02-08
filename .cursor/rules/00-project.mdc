@@ -1,0 +1,22 @@
+---
+description: Baseline project conventions for this template.
+alwaysApply: true
+---
+
+## Project conventions (template)
+
+- Prefer **template-based scaffolding** over generating files on-the-fly.
+- Keep secrets out of git:
+  - Commit `.env.example`
+  - Do not commit `.env` (must stay gitignored)
+- If you add “first-run” automation, keep it **safe and idempotent** (no destructive changes).
+
+## Assistant communication (rephrased)
+
+- Before making edits, **confirm the workspace path + project name** and call out any critical constraints (e.g. “don’t commit secrets”).
+- Don’t restate long rule lists every time; only repeat rules when they change or are directly relevant.
+
+## Bootstrap behavior
+
+- This repo includes a small bootstrap script at `scripts/bootstrap.sh`.
+- A workspace task may run it automatically when the folder opens to create `.env` if missing.
