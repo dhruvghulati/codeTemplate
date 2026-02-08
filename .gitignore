@@ -1,0 +1,23 @@
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local

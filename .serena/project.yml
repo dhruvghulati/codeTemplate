@@ -1,0 +1,48 @@
+# Serena project configuration
+# See: https://oraios.github.io/serena/02-usage/050_configuration.html
+
+# the name by which the project can be referenced within Serena
+project_name: "codeTemplate"
+
+# list of languages for which language servers are started
+# For Python, this uses pylsp (Python Language Server Protocol)
+languages: ["python"]
+
+# the encoding used by text files in the project
+encoding: "utf-8"
+
+# whether to use project's .gitignore files to ignore files
+ignore_all_files_in_gitignore: true
+
+# list of additional paths to ignore (gitignore syntax)
+ignored_paths:
+  - ".venv"
+  - "__pycache__"
+  - "*.pyc"
+  - ".mypy_cache"
+  - ".pytest_cache"
+  - ".ruff_cache"
+  - "dist"
+  - "build"
+  - "*.egg-info"
+
+# whether the project is in read-only mode
+read_only: false
+
+# list of tool names to exclude (we recommend not excluding any tools)
+excluded_tools: []
+
+# list of optional tools to include that would otherwise be disabled
+included_optional_tools: []
+
+# fixed set of tools (if non-empty, replaces Serena's default set)
+fixed_tools: []
+
+# modes always included in the active set
+base_modes:
+
+# modes activated by default
+default_modes:
+
+# initial prompt given to the LLM upon activating the project
+initial_prompt: ""
