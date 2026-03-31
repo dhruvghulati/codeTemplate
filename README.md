@@ -47,6 +47,36 @@ VS Code / Cursor will prompt you once per folder to allow automatic tasks. To ma
 
 For settings that apply to **all** your projects (not just this one), use:
 
+### Cursor (shared root + per-project MCP)
+
+| What | Where |
+|---|---|
+| Global MCP servers (shared across all projects) | `~/.cursor/mcp.json` |
+| Project-only MCP servers (repo-specific) | `.cursor/mcp.json` |
+| Project rules | `.cursor/rules/` |
+| User rules | Cursor Settings → Rules |
+
+Recommended split to avoid prompt/tool bloat:
+
+| Keep global (`~/.cursor/mcp.json`) | Keep project-only (`.cursor/mcp.json`) |
+|---|---|
+| MCPs you use in almost every repo | Domain-specific MCPs (payments, CRM, n8n, etc.) |
+| Lightweight utility MCPs | Heavy or niche MCPs |
+| Stable/authenticated integrations you always need | Experimental integrations |
+
+Notes:
+- Cursor merges global + project MCPs, and project entries override global entries if server names match.
+- Use unique server names for project-only MCPs to avoid accidental overrides.
+- If global MCP loading is inconsistent in a Cursor build, duplicate only the minimal core set into `.cursor/mcp.json` for that repo.
+
+Quick verification checklist:
+1. Confirm `~/.cursor/mcp.json` exists and is valid JSON.
+2. Open the repo in Cursor and check **Settings → Features → Model Context Protocol**.
+3. Verify global MCP servers are visible and enabled for the workspace.
+4. If a global server is missing at runtime, copy only that required core server into repo-local `.cursor/mcp.json` as a workaround.
+
+### Claude Code
+
 | What | Where |
 |---|---|
 | Global instructions | `~/.claude/CLAUDE.md` |
